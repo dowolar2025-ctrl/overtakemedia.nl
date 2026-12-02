@@ -97,7 +97,8 @@
   .staand .tekst { position:absolute; left:9%; right:9%; bottom:8%; }
   .staand .naam { font-size:clamp(22px,2.7vw,38px); }
   .staand .regel { font-size:12px; color:#e3e9ee; margin-top:6px; }
-  .campagne { display:flex; flex-direction:column; justify-content:flex-end; padding:20px; }
+  .campagne { display:flex; flex-direction:column; justify-content:flex-end; padding:58px 20px 20px; }
+  .scherm { min-width:0; } .scherm .soort { white-space:nowrap; }
   .campagne .groot { font-size:clamp(34px,4.4vw,62px); color:var(--goud); }
   .campagne .naam { font-size:clamp(20px,2.3vw,30px); margin-top:4px; }
   .campagne .regel { font-size:13px; color:#e3e9ee; margin-top:8px; }
@@ -176,12 +177,15 @@
   .slot .wie small { display:block; margin-top:0; color:inherit; font-size:inherit; }
   footer { border-top:1px solid var(--lijn); padding:22px 0; color:#a9b4bf; font-size:14px; text-align:center; }
 
+  @keyframes veeg { 50% { transform:translateX(7px); } }
   .toon { opacity:0; transform:translateY(26px); transition:opacity .7s, transform .7s; }
   .toon.zichtbaar { opacity:1; transform:none; }
 
   @media (max-width:860px) {
     section { padding:72px 0; }
     .balk .voor, .balk .merk span, .balk .merk img.om { display:none; }
+    .held .laag { transition-duration:1.1s; transition-delay:.1s; } .held .laag.aan { transition-duration:1s; }
+    .alleen-mobiel.veeg { margin:20px 0 0; font-weight:600; font-size:15px; } .veeg i { display:inline-block; font-style:normal; animation:veeg 1.4s ease-in-out infinite; }
     .held video { width:100%; height:360px; bottom:auto; object-position:50% 40%; }
     .held .netwerk { left:0; top:64px; height:300px; width:100%; }
     .held::after { background:linear-gradient(180deg,rgba(12,16,19,.6) 0,rgba(12,16,19,.05) 110px,rgba(12,16,19,.1) 230px,#0c1013 356px); }
@@ -191,13 +195,17 @@
     .alleen-mobiel { display:block; margin:-12px 0 22px; color:var(--goud-l); } .held p.in { margin-bottom:22px; }
     .punten { grid-template-columns:1fr; gap:0; } .start span { width:76px; height:76px; } .start span::after { left:29px; top:22px; border-left-width:24px; border-top-width:16px; border-bottom-width:16px; }
     .schermen { grid-template-columns:1fr 1fr; } .liggend { grid-column:1 / -1; }
-    .staand { aspect-ratio:9/16; } .campagne { min-height:0; }
+    .schermen { gap:12px; } .liggend { aspect-ratio:auto; width:100%; min-height:56vw; }
+    .staand, .campagne { aspect-ratio:auto; min-height:320px; }
+    .scherm .soort { top:10px; left:10px; font-size:9px; letter-spacing:.06em; padding:4px 9px; } .scherm img.logo { top:12px; right:12px; height:14px; }
+    .campagne { padding:46px 14px 16px; } .campagne .groot { font-size:28px; } .campagne .naam { font-size:19px; } .campagne .regel { font-size:12px; line-height:1.45; }
+    .staand .tekst { left:14px; right:14px; bottom:16px; } .staand .naam { font-size:21px; overflow-wrap:anywhere; }
     .filmvak, .drie, .prijs, .naast, .een { grid-template-columns:1fr; }
     .een .bedrag { font-size:72px; } .daarna div { grid-template-columns:1fr; gap:4px; }
     .stappen, .stappen.vijf { grid-template-columns:1fr 1fr; row-gap:26px; }
     .regio { padding:30px 20px 24px; } .regio .stappen { grid-template-columns:1fr; }
     .meer { padding:24px 20px; } .meer .ideeen { grid-template-columns:1fr 1fr; gap:20px 16px; } .drie-stappen { max-width:none; }
-    .chips { flex-wrap:nowrap; overflow-x:auto; margin-left:-24px; margin-right:-24px; padding:0 24px 8px; scrollbar-width:none; }
+    .chips { flex-wrap:nowrap; overflow-x:auto; margin-left:-24px; margin-right:-24px; padding:0 24px 8px; scrollbar-width:none; margin-top:14px; -webkit-mask-image:linear-gradient(90deg,#000 80%,transparent); mask-image:linear-gradient(90deg,#000 80%,transparent); }
     .chip { white-space:nowrap; }
     .teller span { font-size:12px; }
   }
@@ -254,6 +262,7 @@
     <div class="oog toon">Probeer het zelf</div>
     <h2 class="kop toon">Kies een club.<br><em>Zie de film ontstaan.</em></h2>
     <p class="lead toon">Eén vaste opbouw, 23 keer anders ingevuld. Zo ziet dezelfde film eruit voor elke club van MyLife.</p>
+    <p class="alleen-mobiel veeg">Alle 23 clubs: veeg opzij <i>→</i></p>
     <div class="chips" id="chips"></div>
     <div class="schermen">
       <div class="scherm liggend" id="s1">
@@ -382,7 +391,7 @@ const foto = {
 const leeg = 'linear-gradient(135deg,#1d2a2e,#14181c 60%,#2a2414)';
 const stil = location.search.includes('stil');
 const chips = document.getElementById('chips');
-function kies(i, rol) {
+function kies(i) {
   const c = clubs[i];
   document.querySelectorAll('.chip').forEach((el, n) => el.classList.toggle('aan', n === i));
   document.querySelectorAll('[data-naam]').forEach(el => { el.textContent = 'MyLife ' + c; if (!stil) { el.classList.remove('wissel'); void el.offsetWidth; el.classList.add('wissel'); } });
@@ -393,7 +402,7 @@ function kies(i, rol) {
   document.getElementById('s3').style.backgroundImage = a;
   document.getElementById('nu').textContent = 'MyLife ' + c;
   document.getElementById('status').textContent = f ?'Met de eigen foto van MyLife ' + c : 'De foto van deze club volgt';
-  if (rol) chips.children[i].scrollIntoView({ inline:'center', block:'nearest', behavior:'smooth' });
+  const k = chips.children[i]; if (k && chips.scrollWidth > chips.clientWidth) chips.scrollTo({ left:k.offsetLeft - chips.offsetLeft - (chips.clientWidth - k.offsetWidth) / 2, behavior:'smooth' });
 }
 clubs.forEach((c, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = c; b.onclick = () => { gestopt = true; kies(i); }; chips.appendChild(b); });
 let gestopt = stil, nr = 0; kies(stil ? 18 : 0);
@@ -404,7 +413,7 @@ const zie = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersectin
 document.querySelectorAll('.toon').forEach(el => zie.observe(el));
 new IntersectionObserver(e => { const v = e[0].target; if (e[0].isIntersecting) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }, { threshold:.4 }).observe(document.getElementById('om3d'));
 // Opening: kaart, pand en lounge vloeien rustig in elkaar over
-const lagen = [...document.querySelectorAll('.held .laag')], duur = [9500, 5800, 7200]; let laag = 0;
+const lagen = [...document.querySelectorAll('.held .laag')], smal = matchMedia("(max-width:860px)").matches, duur = smal ? [6000, 2800, 2800] : [9500, 5800, 7200]; let laag = 0;
 function toonLaag(i) {
   const l = lagen[i];
   if (l.tagName === 'VIDEO') { l.currentTime = 0; l.style.animation = 'none'; void l.offsetWidth; l.style.animation = ''; l.playbackRate = +l.dataset.tempo; l.play().catch(() => {}); }
@@ -413,7 +422,7 @@ function toonLaag(i) {
   lagen.forEach((x, k) => { x.classList.toggle('aan', k === i); if (k !== i && x.tagName === 'VIDEO') setTimeout(() => { if (!x.classList.contains('aan')) x.pause(); }, 4800); });
   if (!stil) setTimeout(() => toonLaag((i + 1) % lagen.length), duur[i]);
 }
-toonLaag(0);
+toonLaag(smal && !stil ? 1 : 0);
 function speelFilm() { const v = document.getElementById('hoofd'); document.getElementById('start').style.display = 'none'; v.controls = true; v.currentTime = 0; v.muted = false; v.play().catch(() => {}); }
 document.getElementById('start').addEventListener('click', speelFilm);
 document.getElementById('speel').addEventListener('click', () => setTimeout(speelFilm, 600));
