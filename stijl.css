@@ -44,6 +44,11 @@ nav a:hover { color:var(--wit); }
 .film.staand video { aspect-ratio:9/16; }
 .film h3 { font-weight:800; font-size:18px; margin-top:14px; }
 .film p { color:var(--tekst2); font-size:15px; }
+.reactie { margin-top:22px; padding-left:20px; border-left:4px solid var(--limoen); max-width:62ch; }
+.film .reactie p { font-size:20px; font-weight:500; font-style:italic; color:var(--antraciet); line-height:1.5; }
+.reactie cite { display:block; margin-top:10px; font-style:normal; font-size:15px; font-weight:700; color:var(--tekst2); }
+.film .ai-regel { margin-top:12px; font-size:14px; }
+h2.volgend-blok { margin-top:72px; }
 .volgt { margin-top:28px; color:var(--tekst2); font-size:15px; }
 
 /* aanbod */
